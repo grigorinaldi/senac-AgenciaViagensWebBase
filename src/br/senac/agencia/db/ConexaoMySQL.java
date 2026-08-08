@@ -9,7 +9,7 @@ public class ConexaoMySQL {
     private static final String URL =
             "jdbc:mysql://localhost:3306/agencia_viagens?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASS ="";
+    private static final String PASS = System.getenv("DB_PASSWORD");
 
     public static Connection obterConexao() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
